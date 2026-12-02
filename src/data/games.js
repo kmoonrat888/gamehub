@@ -129,6 +129,18 @@ export const GAMES = [
     features: ["50 ข้อ", "เรื่องให้อ่าน", "ฟังโจทย์"],
   },
   {
+    id: "p2-science-exam",
+    title: "ข้อสอบปลายภาค วิทยาศาสตร์ ป.2",
+    file: "p2-science-final-exam.html",
+    thumb: "p2-science-exam.png",
+    emoji: "🔬",
+    color: "#2fa36b",
+    category: "exam",
+    grade: "ป.2",
+    description: "แบบทดสอบวิทยาศาสตร์ 50 ข้อ เรื่องดิน พืช และสิ่งมีชีวิต มีรูปภาพประกอบ โหมดสอบจริง/ฝึกทำ ดูคะแนนแยกตามตัวชี้วัด และพิมพ์ผลสอบ",
+    features: ["50 ข้อ", "มีรูปภาพ", "ฟังโจทย์"],
+  },
+  {
     id: "forest-adventure",
     title: "ผจญภัยป่าคณิต",
     file: "forest-math-adventure.html",
