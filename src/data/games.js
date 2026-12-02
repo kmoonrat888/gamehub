@@ -117,6 +117,18 @@ export const GAMES = [
     features: ["60 ข้อ", "พิมพ์ผลสอบ", "ฟังโจทย์"],
   },
   {
+    id: "p2-thai-exam",
+    title: "ข้อสอบปลายภาค ภาษาไทย ป.2",
+    file: "p2-thai-final-exam.html",
+    thumb: "p2-thai-exam.png",
+    emoji: "📖",
+    color: "#e8578f",
+    category: "exam",
+    grade: "ป.2",
+    description: "แบบทดสอบภาษาไทย 50 ข้อ มีเรื่องให้อ่านและฟังได้ โหมดสอบจริง/ฝึกทำ ดูคะแนนแยกตามตัวชี้วัด และพิมพ์ผลสอบ",
+    features: ["50 ข้อ", "เรื่องให้อ่าน", "ฟังโจทย์"],
+  },
+  {
     id: "forest-adventure",
     title: "ผจญภัยป่าคณิต",
     file: "forest-math-adventure.html",
