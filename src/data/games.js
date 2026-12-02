@@ -165,6 +165,18 @@ export const GAMES = [
     features: ["60 ข้อ", "บทสนทนา", "ฟังสำเนียงอังกฤษ"],
   },
   {
+    id: "p2-social-exam",
+    title: "ข้อสอบปลายภาค สังคมศึกษา ป.2",
+    file: "p2-social-final-exam.html",
+    thumb: "p2-social-exam.png",
+    emoji: "🌏",
+    color: "#f08a24",
+    category: "exam",
+    grade: "ป.2",
+    description: "แบบทดสอบสังคมศึกษา 60 ข้อ ศาสนา หน้าที่พลเมือง เศรษฐศาสตร์ และสิ่งแวดล้อม มีข้อที่เลือกคำตอบเป็นภาพ โหมดสอบจริง/ฝึกทำ ดูคะแนนแยกตามตัวชี้วัด และพิมพ์ผลสอบ",
+    features: ["60 ข้อ", "ตัวเลือกเป็นภาพ", "ฟังโจทย์"],
+  },
+  {
     id: "forest-adventure",
     title: "ผจญภัยป่าคณิต",
     file: "forest-math-adventure.html",
