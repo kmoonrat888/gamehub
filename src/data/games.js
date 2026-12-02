@@ -153,6 +153,18 @@ export const GAMES = [
     features: ["60 ข้อ", "มีรูปภาพ", "ฟังสำเนียงอังกฤษ"],
   },
   {
+    id: "p2-english-comm-exam",
+    title: "ข้อสอบปลายภาค ภาษาอังกฤษเพื่อการสื่อสาร ป.2",
+    file: "p2-english-comm-final-exam.html",
+    thumb: "p2-english-comm-exam.png",
+    emoji: "💬",
+    color: "#1e9bd7",
+    category: "exam",
+    grade: "ป.2",
+    description: "แบบทดสอบภาษาอังกฤษเพื่อการสื่อสาร (วิชาเพิ่มเติม) 60 ข้อ บทสนทนา คำทักทาย ภาษาในห้องเรียน มีรูปภาพ ฟังเสียงอ่านอังกฤษได้ โหมดสอบจริง/ฝึกทำ และพิมพ์ผลสอบ",
+    features: ["60 ข้อ", "บทสนทนา", "ฟังสำเนียงอังกฤษ"],
+  },
+  {
     id: "forest-adventure",
     title: "ผจญภัยป่าคณิต",
     file: "forest-math-adventure.html",
