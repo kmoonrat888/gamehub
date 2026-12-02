@@ -618,13 +618,13 @@
 <script src="leaderboard.js"></script>
 <script>
   // ---------- ข้อสอบ ตอนที่ 1 (ตามต้นฉบับ + เฉลยของคุณครู) ----------
-  // บทอ่านประกอบข้อ 37–41
+  // บทอ่านประกอบข้อ 37–41 (ตามต้นฉบับ ไม่มีชื่อเรื่อง)
   const PASSAGES = {
     beans: {
       label: "อ่านข้อความต่อไปนี้ แล้วตอบข้อ 37–41",
-      title: "ต้นถั่วของมะลิ",
+      title: "",
       text: [
-        "คุณยายชวนมะลิปลูกถั่วในกระถาง คุณยายเลือกใช้ดินร่วนที่ร่วนซุยและมีซากพืชผสมอยู่ มะลิหยอดเมล็ดถั่วลงในดิน แล้วรดน้ำต้นถั่วทุกวัน คุณยายให้วางกระถางไว้ในบริเวณที่ได้รับแสงแดด เพราะพืชต้องการแสงเพื่อเจริญเติบโต ไม่กี่วันต่อมา เมล็ดถั่วงอกเป็นต้นอ่อน แล้วค่อย ๆ เจริญเติบโตเป็นต้นโต จนออกดอกและเกิดฝักถั่ว เมื่อมะลิแกะฝักถั่วออกดู ก็พบเมล็ดถั่วอยู่ข้างใน",
+        "“วันหยุด มะลิช่วยคุณยายปลูกถั่วในสวน เธอใส่ดินร่วนลงในกระถาง หยอดเมล็ดถั่วและรดน้ำทุกวัน จากนั้นวางกระถางในบริเวณที่ได้รับแสงแดดอย่างเหมาะสม หลายวันต่อมาเมล็ดเริ่มงอกเป็นต้นอ่อน ต้นถั่วค่อย ๆ สูงขึ้น เมื่อโตเต็มที่จึงออกดอกและเกิดฝักที่มีเมล็ดอยู่ภายใน”",
       ],
     },
   };
@@ -811,7 +811,8 @@
 
   function speakPassage(id) {
     const p = PASSAGES[id];
-    speak(`เรื่อง ${p.title.replace(/[^\u0E00-\u0E7F\s]/g, "")}. ${p.text.join(" ")}`);
+    const title = p.title.replace(/[^ก-๙ ]/g, "").trim();
+    speak(`${title ? `เรื่อง ${title}. ` : ""}${p.text.join(" ")}`);
   }
 
   function stopSpeaking() {
@@ -827,7 +828,8 @@
     listen.type = "button";
     listen.addEventListener("click", () => speakPassage(id));
     head.append(el("span", "passage-label", p.label), listen);
-    box.append(head, el("h3", "", p.title));
+    box.append(head);
+    if (p.title) box.append(el("h3", "", p.title));
     p.text.forEach((t) => box.append(el("p", "", t)));
     return box;
   }
@@ -1154,7 +1156,7 @@
       const item = el("div", `review-item ${ok ? "ok" : "bad"}`);
       if (reviewFilter === "wrong" && ok) item.classList.add("hidden", "hidden-by-filter");
       else shown++;
-      if (q.passage) item.append(el("div", "r-passage", `จากเรื่อง: ${PASSAGES[q.passage].title}`));
+      if (q.passage) item.append(el("div", "r-passage", PASSAGES[q.passage].title ? `จากเรื่อง: ${PASSAGES[q.passage].title}` : "ข้อนี้ตอบจากข้อความที่ให้อ่าน (ข้อ 37–41)"));
       item.append(el("div", "r-q", `${i + 1}. ${q.text}`));
       if (q.img) {
         const img = el("img", "r-img");
