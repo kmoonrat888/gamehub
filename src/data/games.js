@@ -141,6 +141,18 @@ export const GAMES = [
     features: ["50 ข้อ", "มีรูปภาพ", "ฟังโจทย์"],
   },
   {
+    id: "p2-english-exam",
+    title: "ข้อสอบปลายภาค ภาษาอังกฤษ ป.2",
+    file: "p2-english-final-exam.html",
+    thumb: "p2-english-exam.png",
+    emoji: "🔤",
+    color: "#6c5ce7",
+    category: "exam",
+    grade: "ป.2",
+    description: "แบบทดสอบภาษาอังกฤษ 60 ข้อ ครอบครัว ร่างกาย อาหาร สัตว์ เสื้อผ้า สภาพอากาศ มีรูปภาพ ฟังเสียงอ่านอังกฤษได้ โหมดสอบจริง/ฝึกทำ และพิมพ์ผลสอบ",
+    features: ["60 ข้อ", "มีรูปภาพ", "ฟังสำเนียงอังกฤษ"],
+  },
+  {
     id: "forest-adventure",
     title: "ผจญภัยป่าคณิต",
     file: "forest-math-adventure.html",
