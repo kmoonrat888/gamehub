@@ -4,7 +4,7 @@
 export const CATEGORIES = [
   { id: "math", label: "คณิตศาสตร์", emoji: "🔢", color: "#ff7a59", description: "บวก ลบ คูณ หาร" },
   { id: "english", label: "ภาษาอังกฤษ", emoji: "🔤", color: "#4d8dff", description: "คำศัพท์ภาษาอังกฤษ" },
-  { id: "exam", label: "ข้อสอบ", emoji: "📝", color: "#ffb020", description: "แบบทดสอบวัดผล" },
+  { id: "exam", label: "ข้อสอบ", emoji: "📝", color: "#ffb020", description: "ข้อสอบปลายภาค ป.2" },
   { id: "contest", label: "แข่งขัน", emoji: "🏆", color: "#2fb874", description: "ผ่านด่านให้ได้!" },
 ];
 
