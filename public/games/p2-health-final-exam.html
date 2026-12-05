@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ข้อสอบปลายภาค สุขศึกษาและพลศึกษา ป.2</title>
+<style>
+  :root {
+    --bg1: #c9f0e4;
+    --bg2: #fff1c4;
+    --card: #ffffff;
+    --ink: #33295a;
+    --muted: #6d6590;
+    --primary: #ff7a59;
+    --green: #2fb874;
+    --green-soft: #e3f8ec;
+    --red: #f2506a;
+    --red-soft: #ffe6ea;
+    --yellow: #ffc93c;
+    --blue: #4d8dff;
+    --purple: #9a6cff;
+    --soft: #f2effb;
+    --line: #e4def6;
+    --shadow: 0 8px 0 rgba(51, 41, 90, 0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { height: 100%; }
+
+  body {
+    min-height: 100%;
+    font-family: "Leelawadee UI", "Segoe UI", "Tahoma", "Noto Sans Thai", sans-serif;
+    background: linear-gradient(160deg, var(--bg1), var(--bg2));
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .screen {
+    width: 100%;
+    max-width: 640px;
+    background: var(--card);
+    border-radius: 28px;
+    box-shadow: var(--shadow), 0 20px 40px rgba(0, 0, 0, 0.08);
+    padding: 26px 24px;
+    animation: pop 0.3s ease;
+  }
+
+  .hidden { display: none !important; }
+
+  .btn {
+    font-family: inherit;
+    font-weight: 700;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    color: #fff;
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.16);
+    transition: transform 0.08s, box-shadow 0.08s, background 0.2s;
+  }
+  .btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.16);
+  }
+  .btn:disabled { cursor: default; opacity: 0.45; }
+  .btn-primary { background: var(--primary); }
+  .btn-blue { background: var(--blue); }
+  .btn-green { background: var(--green); }
+  .btn-soft { background: var(--soft); color: var(--ink); box-shadow: 0 4px 0 rgba(0, 0, 0, 0.08); }
+
+  /* ---------- หน้าแรก ---------- */
+  .title {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .title .emoji { font-size: 56px; }
+  .title h1 {
+    font-size: clamp(22px, 5.5vw, 30px);
+    line-height: 1.35;
+  }
+  .title p {
+    color: var(--muted);
+    font-size: 17px;
+    margin-top: 4px;
+  }
+
+  .field {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 12px;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .field input {
+    font-family: inherit;
+    font-size: 18px;
+    padding: 10px 14px;
+    border: 2px solid var(--line);
+    border-radius: 14px;
+    color: var(--ink);
+    outline: none;
+  }
+  .field input:focus { border-color: var(--blue); }
+  .field input.invalid { border-color: var(--red); background: var(--red-soft); }
+
+  .label {
+    font-weight: 700;
+    font-size: 16px;
+    margin: 6px 0 8px;
+  }
+  .options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .options.four { grid-template-columns: repeat(4, 1fr); }
+  .option {
+    background: var(--soft);
+    color: var(--ink);
+    border: 3px solid transparent;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.08);
+    padding: 10px 6px;
+    font-size: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .option small { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .option.selected { background: #fff4d1; border-color: var(--yellow); }
+
+  .instructions {
+    background: var(--soft);
+    border-radius: 16px;
+    padding: 12px 16px;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .instructions b { color: var(--primary); }
+
+  .start-actions { display: grid; gap: 10px; }
+  .start-actions .btn { font-size: 22px; padding: 14px; }
+
+  /* ---------- หน้าทำข้อสอบ ---------- */
+  .exam-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .exam-top .count { font-size: 17px; }
+  .chip {
+    font-size: 15px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 99px;
+    background: #e8f1ff;
+    color: #2f63c9;
+    white-space: nowrap;
+  }
+  .chip.low { background: var(--red-soft); color: var(--red); animation: pulse 1s infinite; }
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .progress {
+    height: 12px;
+    background: var(--soft);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--yellow), var(--primary));
+    transition: width 0.3s ease;
+  }
+
+  .q-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .q-num {
+    font-size: 15px;
+    font-weight: 800;
+    background: var(--ink);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .q-kpi {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+    text-align: right;
+  }
+  .q-text {
+    font-size: clamp(20px, 5.2vw, 26px);
+    font-weight: 700;
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+
+  .figure {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+  .passage {
+    width: 100%;
+    background: #fff8e1;
+    border: 2px solid #ffd76a;
+    border-radius: 16px;
+    padding: 12px 14px;
+  }
+  .passage-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .passage-label { font-size: 14px; font-weight: 700; color: var(--muted); }
+  .passage h3 { font-size: 19px; text-align: center; margin-bottom: 6px; }
+  .passage p { font-size: 18px; line-height: 1.75; text-indent: 1.5em; }
+  .passage p + p { margin-top: 4px; }
+  .passage .listen { font-size: 15px; padding: 6px 12px; white-space: nowrap; flex-shrink: 0; }
+  .fig-img {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    border-radius: 14px;
+    background: #fff;
+    border: 2px solid #e3e8ef;
+  }
+  .review-item .r-img { display: block; width: 100%; max-width: 240px; height: auto; border-radius: 10px; margin: 4px 0 6px; }
+  .review-item .r-passage { font-size: 14px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+
+  .choices { display: grid; gap: 12px; }
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    background: var(--soft);
+    color: var(--ink);
+    border: 3px solid transparent;
+    font-size: clamp(18px, 4.8vw, 22px);
+    padding: 12px 14px;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.08);
+  }
+  .choice .letter {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+  .choices.pics { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .choice.pic { flex-direction: column; padding: 8px; gap: 6px; }
+  .choice-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 150px;
+    object-fit: contain;
+    border-radius: 10px;
+    background: #fff;
+  }
+  @media (max-width: 560px) {
+    .choices.pics { grid-template-columns: 1fr; }
+    .choice.pic { flex-direction: row; padding: 8px 12px; }
+    .choice.pic .choice-img { width: auto; max-width: calc(100% - 52px); height: 118px; max-height: none; }
+  }
+  .review-item .r-pic { display: inline-block; height: 64px; width: auto; vertical-align: middle; border-radius: 8px; margin: 2px 0; }
+  .choice.selected { background: #fff4d1; border-color: var(--yellow); }
+  .choice.selected .letter { background: var(--yellow); }
+  .choice.correct { background: var(--green-soft); border-color: var(--green); }
+  .choice.correct .letter { background: var(--green); color: #fff; }
+  .choice.wrong { background: var(--red-soft); border-color: var(--red); }
+  .choice.wrong .letter { background: var(--red); color: #fff; }
+  .choice:disabled { opacity: 1; }
+
+  .feedback {
+    min-height: 30px;
+    margin-top: 12px;
+    font-size: 19px;
+    font-weight: 800;
+    text-align: center;
+  }
+  .feedback.good { color: var(--green); }
+  .feedback.bad { color: var(--red); }
+
+  .nav {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .nav .btn { font-size: 18px; padding: 12px 8px; }
+
+  .grid-panel {
+    margin-top: 16px;
+    border-top: 2px dashed var(--line);
+    padding-top: 14px;
+  }
+  .grid-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .grid-legend span::before {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    margin-right: 5px;
+    vertical-align: -1px;
+    background: var(--c);
+  }
+  .q-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .q-cell {
+    aspect-ratio: 1;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    border: 2px solid transparent;
+    border-radius: 9px;
+    background: var(--soft);
+    color: var(--ink);
+    cursor: pointer;
+    padding: 0;
+  }
+  .q-cell.answered { background: #ffe9a8; }
+  .q-cell.correct { background: #bdf0d3; }
+  .q-cell.wrong { background: #ffc6cf; }
+  .q-cell.current { border-color: var(--ink); }
+  .submit-btn { width: 100%; font-size: 21px; padding: 14px; }
+
+  /* ---------- หน้าผลสอบ ---------- */
+  .result-head { text-align: center; margin-bottom: 18px; }
+  .result-head .emoji { font-size: 60px; }
+  .result-head .student { font-size: 18px; font-weight: 700; color: var(--muted); }
+  .result-head .score { font-size: clamp(44px, 13vw, 64px); font-weight: 800; line-height: 1.1; }
+  .result-head .score small { font-size: 0.45em; color: var(--muted); }
+  .result-head .percent { font-size: 18px; font-weight: 700; }
+  .result-head .level { font-size: 22px; font-weight: 800; margin-top: 4px; }
+  .result-head .meta { font-size: 14px; color: var(--muted); margin-top: 6px; }
+
+  .section-title {
+    font-size: 19px;
+    margin: 18px 0 10px;
+  }
+
+  .topics { display: grid; gap: 8px; }
+  .topic {
+    display: grid;
+    grid-template-columns: 1fr 70px;
+    gap: 2px 10px;
+    align-items: center;
+    font-size: 15px;
+  }
+  .topic .name { font-weight: 700; }
+  .topic .name small { color: var(--muted); font-weight: 600; }
+  .topic .val { text-align: right; font-weight: 800; }
+  .topic .bar {
+    grid-column: 1 / -1;
+    height: 10px;
+    background: var(--soft);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .topic .bar div { height: 100%; border-radius: 99px; }
+
+  .review-filter { display: flex; gap: 8px; margin-bottom: 10px; }
+  .review-filter .option { flex: 1; flex-direction: row; justify-content: center; }
+  .review-item {
+    border: 2px solid var(--line);
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    break-inside: avoid;
+  }
+  .review-item.ok { border-color: #bdf0d3; }
+  .review-item.bad { border-color: #ffc6cf; }
+  .review-item .r-q { font-weight: 700; font-size: 17px; line-height: 1.5; margin-bottom: 6px; }
+  .review-item .r-line { font-size: 16px; line-height: 1.6; }
+  .review-item .r-ok { color: var(--green); font-weight: 700; }
+  .review-item .r-bad { color: var(--red); font-weight: 700; }
+
+  .result-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .result-actions .btn { font-size: 18px; padding: 13px 8px; }
+
+  /* ---------- หน้าต่างยืนยัน / แจ้งเตือน ---------- */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(30, 20, 60, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 20;
+  }
+  .modal {
+    width: 100%;
+    max-width: 400px;
+    background: var(--card);
+    border-radius: 24px;
+    padding: 22px 20px;
+    text-align: center;
+    animation: pop 0.25s ease;
+  }
+  .modal .emoji { font-size: 48px; }
+  .modal h2 { font-size: 22px; margin: 4px 0 6px; }
+  .modal p { font-size: 17px; color: var(--muted); margin-bottom: 16px; line-height: 1.5; }
+  .modal .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .modal .actions .btn { font-size: 18px; padding: 12px; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: #fff;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 14px;
+    z-index: 30;
+    max-width: calc(100% - 32px);
+    text-align: center;
+    animation: pop 0.2s ease;
+  }
+
+  @keyframes pop {
+    0% { transform: scale(0.94); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes pulse {
+    50% { transform: scale(1.08); }
+  }
+
+  @media (max-width: 420px) {
+    .screen { padding: 20px 16px; border-radius: 22px; }
+    .options.four { grid-template-columns: 1fr 1fr; }
+    .q-grid { gap: 4px; }
+    .q-cell { font-size: 12px; border-radius: 7px; }
+    .field-row { grid-template-columns: 1fr; gap: 0; }
+  }
+
+  /* ---------- พิมพ์ผลสอบ ---------- */
+  @media print {
+    body { background: #fff; padding: 0; display: block; }
+    .screen { box-shadow: none; max-width: none; padding: 0; animation: none; }
+    .no-print { display: none !important; }
+    .review-item.hidden-by-filter { display: block !important; }
+    .topic .bar div, .q-cell { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- หน้าแรก -->
+  <section id="start-screen" class="screen">
+    <div class="title">
+      <div class="emoji">⚽</div>
+      <h1>ข้อสอบปลายภาค<br>วิชาสุขศึกษาและพลศึกษา ป.2</h1>
+      <p>ภาคเรียนที่&nbsp;2 · ชั้นประถมศึกษาปีที่&nbsp;2<br>จำนวน 60 ข้อ 60 คะแนน</p>
+    </div>
+
+    <div id="resume-box" class="hidden">
+      <div class="instructions">มีข้อสอบที่ทำค้างไว้ของ <b id="resume-name"></b> (ตอบแล้ว <b id="resume-count"></b> ข้อ)</div>
+      <div class="start-actions">
+        <button class="btn btn-green" id="resume-btn">▶️ ทำต่อจากเดิม</button>
+        <button class="btn btn-soft" id="discard-btn">🗑️ ทิ้งของเดิม เริ่มใหม่</button>
+      </div>
+    </div>
+
+    <div id="new-box">
+      <label class="field">ชื่อ - นามสกุล
+        <input id="student-name" autocomplete="off" placeholder="เช่น ด.ช. ใจดี มีสุข">
+      </label>
+      <div class="field-row">
+        <label class="field">ชั้น / ห้อง
+          <input id="student-room" autocomplete="off" placeholder="เช่น ป.2/1">
+        </label>
+        <label class="field">เลขที่
+          <input id="student-no" autocomplete="off" inputmode="numeric" placeholder="เช่น 12">
+        </label>
+      </div>
+
+      <p class="label">รูปแบบการทำ</p>
+      <div class="options" id="mode-options">
+        <button class="btn option" data-mode="exam">📝 สอบจริง<small>ดูเฉลยหลังส่งข้อสอบ</small></button>
+        <button class="btn option" data-mode="practice">📖 ฝึกทำ<small>รู้ผลทันทีทุกข้อ</small></button>
+      </div>
+
+      <p class="label">เวลาทำข้อสอบ</p>
+      <div class="options four" id="time-options">
+        <button class="btn option" data-time="0">ไม่จำกัด</button>
+        <button class="btn option" data-time="30">30 นาที</button>
+        <button class="btn option" data-time="45">45 นาที</button>
+        <button class="btn option" data-time="60">60 นาที</button>
+      </div>
+
+      <div class="instructions">
+        <b>คำชี้แจง :</b> ให้นักเรียนเลือกคำตอบที่ถูกต้องที่สุดเพียงคำตอบเดียว<br>
+        • ข้อที่มีรูปภาพ ให้ดูรูปให้ดีก่อนตอบ<br>
+        • กด 🔊 เพื่อฟังโจทย์ &nbsp;• กดหมายเลขข้อด้านล่างเพื่อข้ามไปข้อนั้น<br>
+        • เปลี่ยนคำตอบได้จนกว่าจะกด <b>ส่งข้อสอบ</b>
+      </div>
+
+      <div class="start-actions">
+        <button class="btn btn-primary" id="start-btn">เริ่มทำข้อสอบ ▶️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- หน้าทำข้อสอบ -->
+  <section id="exam-screen" class="screen hidden">
+    <div class="exam-top">
+      <span class="count" id="answered-count"></span>
+      <span class="chip hidden" id="timer"></span>
+      <button class="btn btn-blue icon-btn" id="speak-btn" title="ฟังโจทย์">🔊</button>
+    </div>
+    <div class="progress"><div class="progress-fill" id="progress"></div></div>
+
+    <div class="q-head">
+      <span class="q-num" id="q-num"></span>
+      <span class="q-kpi" id="q-kpi"></span>
+    </div>
+    <div class="q-text" id="q-text"></div>
+    <div class="figure" id="figure"></div>
+    <div class="choices" id="choices"></div>
+    <div class="feedback" id="feedback"></div>
+
+    <div class="nav">
+      <button class="btn btn-soft" id="prev-btn">◀ ข้อก่อน</button>
+      <span></span>
+      <button class="btn btn-blue" id="next-btn">ข้อถัดไป ▶</button>
+    </div>
+
+    <div class="grid-panel">
+      <div class="grid-legend" id="grid-legend"></div>
+      <div class="q-grid" id="q-grid"></div>
+      <button class="btn btn-green submit-btn" id="submit-btn">✅ ส่งข้อสอบ</button>
+    </div>
+  </section>
+
+  <!-- หน้าผลสอบ -->
+  <section id="result-screen" class="screen hidden">
+    <div class="result-head">
+      <div class="emoji" id="r-emoji"></div>
+      <div class="student" id="r-student"></div>
+      <div class="score" id="r-score"></div>
+      <div class="percent" id="r-percent"></div>
+      <div class="level" id="r-level"></div>
+      <div class="meta" id="r-meta"></div>
+    </div>
+    <div class="no-print" id="leaderboard"></div>
+
+    <h2 class="section-title">📊 คะแนนแยกตามตัวชี้วัด</h2>
+    <div class="topics" id="r-topics"></div>
+
+    <h2 class="section-title">🔍 ตรวจคำตอบ</h2>
+    <div class="review-filter no-print">
+      <button class="btn option selected" data-filter="wrong">❌ เฉพาะข้อที่ผิด</button>
+      <button class="btn option" data-filter="all">📋 ทุกข้อ</button>
+    </div>
+    <div id="r-review"></div>
+
+    <div class="result-actions no-print">
+      <button class="btn btn-blue" id="print-btn">🖨️ พิมพ์ผลสอบ</button>
+      <button class="btn btn-primary" id="restart-btn">🔁 ทำใหม่</button>
+    </div>
+  </section>
+
+  <!-- หน้าต่างยืนยัน -->
+  <div class="modal-backdrop hidden" id="modal">
+    <div class="modal" role="dialog" aria-labelledby="modal-title">
+      <div class="emoji" id="modal-emoji"></div>
+      <h2 id="modal-title"></h2>
+      <p id="modal-text"></p>
+      <div class="actions">
+        <button class="btn btn-soft" id="modal-cancel"></button>
+        <button class="btn btn-green" id="modal-ok"></button>
+      </div>
+    </div>
+  </div>
+
+<script src="supabase-config.js"></script>
+<script src="auth.js"></script>
+<script src="leaderboard.js"></script>
+<script>
+  // ---------- ข้อสอบ 60 ข้อ (ตามต้นฉบับ + เฉลยของคุณครู) ----------
+  // หมายเหตุ: ข้อ 24 ตารางเฉลยต้นฉบับพิมพ์เป็น ค. คุณครูยืนยันแล้วว่าคำตอบที่ถูกคือ ก. ยอมรับผลการแข่งขัน
+  const PASSAGES = {};
+
+  // รูปประกอบ (ตัดจากต้นฉบับ)
+  const IMG_DIR = "p2-health/";
+
+  // ชื่อตัวชี้วัด (ใช้แสดงคะแนนแยกตามตัวชี้วัด)
+  const TOPICS = {
+    "พ 2.1 ป.2/1": "หน้าที่ของตนเองในครอบครัว",
+    "พ 2.1 ป.2/2": "การสร้างสัมพันธภาพกับเพื่อน",
+    "พ 2.1 ป.2/3": "ความภูมิใจและความสามารถของตนเอง",
+    "พ 2.1 ป.2/4": "การปฏิบัติตนอย่างเหมาะสม",
+    "พ 3.1 ป.2/1": "การเคลื่อนไหวร่างกาย",
+    "พ 3.1 ป.2/2": "ทักษะการเล่นลูกบอล",
+    "พ 3.2 ป.2/1": "การออกกำลังกายและการเล่นเกม",
+    "พ 3.2 ป.2/2": "น้ำใจนักกีฬา",
+    "พ 4.1 ป.2/1": "การดูแลสุขภาพ",
+    "พ 4.1 ป.2/2": "การเลือกอาหารและเครื่องดื่ม",
+    "พ 4.1 ป.2/3": "ของเล่นที่ปลอดภัย",
+    "พ 4.1 ป.2/4": "การป้องกันโรคและการดูแลเมื่อเจ็บป่วย",
+    "พ 5.1 ป.2/1": "การป้องกันอุบัติเหตุ",
+    "พ 5.1 ป.2/2": "การใช้ยาอย่างปลอดภัย",
+    "พ 5.1 ป.2/3": "โทษของบุหรี่และสารเสพติด",
+    "พ 5.1 ป.2/4": "ป้ายเตือนอันตราย",
+    "พ 5.1 ป.2/5": "การขอความช่วยเหลือเมื่อไม่ปลอดภัย",
+  };
+
+  // [โจทย์, [ก, ข, ค], คำตอบ, ตัวชี้วัด, { img, alt }]
+  const ITEMS = [
+    ["ใครปฏิบัติหน้าที่ของตนเองในครอบครัวได้เหมาะสม", ["ต้นช่วยเก็บของเล่นหลังเล่นเสร็จ", "แก้วทิ้งเสื้อผ้าไว้บนพื้น", "บอลให้แม่ทำการบ้านแทน"], "ก", "พ 2.1 ป.2/1"],
+    ["เมื่อน้องยังเล็ก พี่ควรปฏิบัติอย่างไร", ["แกล้งให้น้องร้องไห้", "ช่วยดูแลและเล่นกับน้องอย่างเหมาะสม", "แย่งของเล่นน้อง"], "ข", "พ 2.1 ป.2/1"],
+    ["ข้อใดแสดงถึงความรักและความช่วยเหลือกันในครอบครัว", ["ต่างคนต่างอยู่", "ทะเลาะกันเมื่อมีปัญหา", "ช่วยกันทำงานบ้าน"], "ค", "พ 2.1 ป.2/1"],
+    ["เมื่อเพื่อนทำดินสอตก เราควรทำอย่างไร", ["ช่วยเก็บให้เพื่อน", "เตะดินสอไปไกล ๆ", "หัวเราะเยาะเพื่อน"], "ก", "พ 2.1 ป.2/2"],
+    ["ถ้าเพื่อนมีความคิดเห็นต่างจากเรา ควรทำอย่างไร", ["โกรธเพื่อน", "รับฟังความคิดเห็นของเพื่อน", "ไม่ยอมพูดกับเพื่อนอีก"], "ข", "พ 2.1 ป.2/2"],
+    ["การกระทำใดช่วยสร้างมิตรภาพที่ดี", ["ล้อเลียนเพื่อน", "แย่งของเพื่อน", "พูดจาสุภาพกับเพื่อน"], "ค", "พ 2.1 ป.2/2"],
+    ["เมื่อเราทำสิ่งใดได้สำเร็จด้วยตนเอง ควรรู้สึกอย่างไร", ["ภูมิใจในตนเอง", "ดูถูกผู้อื่น", "อิจฉาเพื่อน"], "ก", "พ 2.1 ป.2/3"],
+    ["เพื่อนวาดรูปสวย แต่เราวิ่งเร็ว แสดงว่าอย่างไร", ["เราเก่งกว่าเพื่อนทุกอย่าง", "แต่ละคนมีความสามารถแตกต่างกัน", "เพื่อนไม่มีความสามารถ"], "ข", "พ 2.1 ป.2/3"],
+    ["เมื่อทำงานผิดพลาด เราควรทำอย่างไร", ["เลิกทำทันที", "โทษเพื่อน", "แก้ไขและพยายามใหม่"], "ค", "พ 2.1 ป.2/3"],
+    ["การปฏิบัติตนข้อใดเหมาะสมกับนักเรียน", ["แต่งกายสะอาดและสุภาพ", "พูดคำหยาบกับเพื่อน", "รังแกเด็กเล็ก"], "ก", "พ 2.1 ป.2/4"],
+    ["เด็กชายและเด็กหญิงควรปฏิบัติต่อกันอย่างไร", ["ไม่เล่นด้วยกัน", "ให้เกียรติและช่วยเหลือกัน", "ล้อเลียนความแตกต่างของกันและกัน"], "ข", "พ 2.1 ป.2/4"],
+    ["ข้อใดเป็นพฤติกรรมที่เหมาะสม", ["ผลักเพื่อน", "แกล้งเพื่อน", "พูดจาสุภาพกับทุกคน"], "ค", "พ 2.1 ป.2/4"],
+    ["ข้อใดเป็นการเคลื่อนไหวแบบเคลื่อนที่", ["วิ่งไปข้างหน้า", "ยืนบิดตัวอยู่กับที่", "นั่งยกแขน"], "ก", "พ 3.1 ป.2/1"],
+    ["ข้อใดเป็นการเคลื่อนไหวอยู่กับที่", ["วิ่งรอบสนาม", "ยืนก้มและเหยียดตัว", "กระโดดไปข้างหน้า"], "ข", "พ 3.1 ป.2/1"],
+    ["ก่อนออกกำลังกายควรทำสิ่งใด", ["นอนหลับ", "รับประทานอาหารมาก ๆ", "อบอุ่นร่างกาย"], "ค", "พ 3.1 ป.2/1"],
+    ["จากภาพ เด็กกำลังใช้ทักษะใด", ["กระโดด", "คลาน", "กลิ้ง"], "ก", "พ 3.1 ป.2/1", { img: "q16.jpg", alt: "เด็กกระโดดข้ามเส้นในสนาม" }],
+    ["การโยนลูกบอลให้เพื่อนควรทำอย่างไร", ["โยนแรงที่สุด", "โยนไปในทิศทางที่เพื่อนรับได้", "โยนใส่ศีรษะเพื่อน"], "ข", "พ 3.1 ป.2/2"],
+    ["จากภาพเป็นทักษะใด", ["การรับลูกบอล", "การเตะลูกบอล", "การวิ่ง"], "ก", "พ 3.1 ป.2/2", { img: "q18.jpg", alt: "เด็กยื่นมือรับลูกบอล" }],
+    ["อวัยวะใดใช้ในการเตะลูกบอล", ["มือ", "ศอก", "เท้า"], "ค", "พ 3.1 ป.2/2"],
+    ["การกลิ้งลูกบอลควรทำให้ลูกบอลเคลื่อนที่ไปบริเวณใด", ["ลอยขึ้นบนฟ้า", "ไปตามพื้น", "อยู่กับที่"], "ข", "พ 3.1 ป.2/2"],
+    ["ถ้าต้องการเตะลูกบอลให้ตรงเป้าหมายควรทำอย่างไร", ["หลับตาเตะ", "หันหลังให้เป้าหมาย", "มองเป้าหมายก่อนเตะ"], "ค", "พ 3.1 ป.2/2"],
+    ["ขณะเล่นเกม หากเพื่อนล้มควรทำอย่างไร", ["ช่วยเพื่อนและแจ้งครูหากบาดเจ็บ", "หัวเราะ", "เล่นต่อโดยไม่สนใจ"], "ก", "พ 3.2 ป.2/1"],
+    ["เมื่อเล่นเกมเป็นกลุ่มควรทำอย่างไร", ["เล่นตามใจตนเอง", "ปฏิบัติตามกติกา", "เปลี่ยนกติกาเพื่อให้ตนเองชนะ"], "ข", "พ 3.2 ป.2/1"],
+    ["เมื่อทีมของเราแพ้การแข่งขันควรทำอย่างไร", ["ยอมรับผลการแข่งขัน", "โทษเพื่อน", "โกรธผู้ชนะ"], "ก", "พ 3.2 ป.2/2"],
+    ["ภาพนี้แสดงถึงข้อใด", ["การทะเลาะกัน", "การเอาเปรียบกัน", "การมีน้ำใจนักกีฬา"], "ค", "พ 3.2 ป.2/2", { img: "q25.jpg", alt: "นักฟุตบอลสองทีมจับมือกันหลังแข่ง" }],
+    ["ถ้าเพื่อนเล่นผิดกติกาโดยไม่ตั้งใจ ควรทำอย่างไร", ["ผลักเพื่อน", "บอกเพื่อนด้วยคำพูดสุภาพ", "เลิกเล่นทันที"], "ข", "พ 3.2 ป.2/1"],
+    ["ผู้ที่มีน้ำใจนักกีฬาควรมีลักษณะอย่างไร", ["ต้องชนะทุกครั้ง", "โกงเพื่อให้ชนะ", "รู้แพ้ รู้ชนะ รู้อภัย"], "ค", "พ 3.2 ป.2/2"],
+    ["สถานที่ใดเหมาะสำหรับการวิ่งเล่นมากที่สุด", ["สนามเด็กเล่น", "กลางถนน", "บนบันได"], "ก", "พ 3.1 ป.2/1"],
+    ["หลังออกกำลังกายจนมีเหงื่อควรทำอย่างไร", ["ใส่เสื้อเปียกเหงื่อต่อไป", "พักและทำความสะอาดร่างกาย", "นอนบนพื้นทันที"], "ข", "พ 3.2 ป.2/1"],
+    ["การออกกำลังกายเป็นประจำมีประโยชน์อย่างไร", ["ทำให้เจ็บป่วยง่าย", "ทำให้อ่อนเพลียตลอดเวลา", "ช่วยให้ร่างกายแข็งแรง"], "ค", "พ 3.2 ป.2/1"],
+    ["ผู้ที่มีสุขภาพดีมักมีลักษณะอย่างไร", ["ร่างกายแข็งแรง สดชื่น", "เจ็บป่วยตลอดเวลา", "อ่อนเพลียทุกวัน"], "ก", "พ 4.1 ป.2/1"],
+    ["ข้อใดเป็นการดูแลสุขภาพที่เหมาะสม", ["นอนดึกทุกคืน", "ออกกำลังกายสม่ำเสมอ", "ไม่อาบน้ำ"], "ข", "พ 4.1 ป.2/1"],
+    ["เราควรแปรงฟันอย่างน้อยวันละกี่ครั้ง", ["1 ครั้ง", "5 ครั้ง", "2 ครั้ง"], "ค", "พ 4.1 ป.2/1"],
+    ["อาหารชนิดใดควรเลือกรับประทานเป็นประจำ", ["ลูกอม", "ผักและผลไม้", "ขนมกรุบกรอบ"], "ข", "พ 4.1 ป.2/2"],
+    ["อาหารในภาพมีลักษณะอย่างไร", ["มีอาหารหลายประเภทที่มีประโยชน์", "เป็นอาหารที่ควรงดทั้งหมด", "เป็นขนมหวานทั้งหมด"], "ก", "พ 4.1 ป.2/2", { img: "q35.jpg", alt: "ข้าว ไข่ ผัก และผลไม้" }],
+    ["เครื่องดื่มใดเหมาะสำหรับดื่มเมื่อกระหายน้ำ", ["น้ำอัดลม", "น้ำหวาน", "น้ำสะอาด"], "ค", "พ 4.1 ป.2/2"],
+    ["ก่อนรับประทานอาหารควรทำสิ่งใด", ["ล้างมือให้สะอาด", "เล่นกับสัตว์", "จับพื้นแล้วรับประทานทันที"], "ก", "พ 4.1 ป.2/1"],
+    ["ข้อใดเป็นของเล่นที่ปลอดภัยสำหรับเด็ก", ["ของเล่นที่มีขอบแหลม", "ของเล่นที่เหมาะสมกับวัย", "ของเล่นแตกหัก"], "ข", "พ 4.1 ป.2/3"],
+    ["หากพบของเล่นชำรุดควรทำอย่างไร", ["เล่นต่อไป", "นำไปให้เพื่อนเล่น", "หยุดเล่นและแจ้งผู้ใหญ่"], "ค", "พ 4.1 ป.2/3"],
+    ["เมื่อมีไข้สูงควรทำอย่างไร", ["บอกพ่อแม่หรือผู้ใหญ่", "ปิดบังไม่ให้ใครรู้", "วิ่งเล่นกลางแดด"], "ก", "พ 4.1 ป.2/4"],
+    ["ถ้ามีบาดแผลเล็กน้อยควรทำอย่างไรเป็นอันดับแรก", ["ใช้มือสกปรกจับแผล", "ทำความสะอาดแผล", "เล่นดินต่อ"], "ข", "พ 4.1 ป.2/4"],
+    ["เมื่อไอหรือจามควรทำอย่างไร", ["ไอใส่เพื่อน", "ไม่ต้องปิดปาก", "ใช้กระดาษทิชชูหรือข้อพับแขนปิดปากและจมูก"], "ค", "พ 4.1 ป.2/4"],
+    ["การกระทำในภาพช่วยเรื่องใด", ["ลดการแพร่กระจายของเชื้อโรค", "ทำให้มือสกปรก", "ทำให้เจ็บป่วยง่าย"], "ก", "พ 4.1 ป.2/4", { img: "q43.jpg", alt: "เด็กล้างมือด้วยสบู่" }],
+    ["วิธีใดช่วยป้องกันโรคได้", ["ใช้แก้วน้ำร่วมกับเพื่อน", "รักษาความสะอาดของร่างกาย", "รับประทานอาหารที่ตกพื้น"], "ข", "พ 4.1 ป.2/4"],
+    ["การนอนหลับพักผ่อนเพียงพอมีประโยชน์อย่างไร", ["ทำให้ร่างกายอ่อนแอ", "ทำให้ป่วยง่าย", "ช่วยให้ร่างกายสดชื่น"], "ค", "พ 4.1 ป.2/1"],
+    ["การกระทำใดเสี่ยงต่อการเกิดอุบัติเหตุ", ["วิ่งเล่นบนบันได", "เดินขึ้นบันไดอย่างระมัดระวัง", "จับราวบันได"], "ก", "พ 5.1 ป.2/1"],
+    ["เด็กในภาพปฏิบัติอย่างไร", ["ไม่ปลอดภัย", "ใช้ทางข้ามที่เหมาะสม", "ควรวิ่งกลางถนนแทน"], "ข", "พ 5.1 ป.2/1", { img: "q47.jpg", alt: "เด็กเดินข้ามทางม้าลาย" }],
+    ["เมื่อพื้นห้องเปียกน้ำควรทำอย่างไร", ["วิ่งผ่านอย่างรวดเร็ว", "เล่นสไลด์บนพื้น", "แจ้งผู้ใหญ่และหลีกเลี่ยงบริเวณนั้น"], "ค", "พ 5.1 ป.2/1"],
+    ["หากต้องรับประทานยา เด็กควรทำอย่างไร", ["รับประทานตามคำแนะนำของผู้ใหญ่หรือบุคลากรทางการแพทย์", "เลือกยากินเอง", "กินยาของเพื่อน"], "ก", "พ 5.1 ป.2/2"],
+    ["เพราะเหตุใดจึงไม่ควรหยิบยามารับประทานเอง", ["เพราะยาทุกชนิดมีรสขม", "เพราะอาจใช้ยาผิดและเกิดอันตราย", "เพราะยามีราคาแพง"], "ข", "พ 5.1 ป.2/2"],
+    ["หากพบยาที่ไม่รู้จักควรทำอย่างไร", ["ชิมดู", "แบ่งให้เพื่อน", "ไม่รับประทานและแจ้งผู้ใหญ่"], "ค", "พ 5.1 ป.2/2"],
+    ["ควันบุหรี่มีผลอย่างไรต่อร่างกาย", ["เป็นอันตรายต่อสุขภาพ", "ทำให้ร่างกายแข็งแรง", "ทำให้วิ่งเร็วขึ้น"], "ก", "พ 5.1 ป.2/3"],
+    ["เมื่อมีคนชวนให้ลองสารที่ไม่รู้จักควรทำอย่างไร", ["ลองเพียงเล็กน้อย", "ปฏิเสธและบอกผู้ใหญ่ที่ไว้ใจ", "ชวนเพื่อนมาลองด้วย"], "ข", "พ 5.1 ป.2/3"],
+    ["ข้อใดควรหลีกเลี่ยงเพื่อสุขภาพที่ดี", ["น้ำสะอาด", "อาหารที่มีประโยชน์", "บุหรี่และเครื่องดื่มแอลกอฮอล์"], "ค", "พ 5.1 ป.2/3"],
+    ["ป้ายนี้เตือนเกี่ยวกับสิ่งใด", ["อันตรายจากไฟฟ้า", "สนามเด็กเล่น", "ร้านอาหาร"], "ก", "พ 5.1 ป.2/4", { img: "q55.jpg", alt: "ป้ายเตือนอันตราย ระวังไฟฟ้า" }],
+    ["เมื่อเห็นป้ายเตือนอันตรายควรทำอย่างไร", ["เข้าไปดูใกล้ ๆ", "ปฏิบัติตามคำเตือน", "นำป้ายออก"], "ข", "พ 5.1 ป.2/4"],
+    ["เมื่อเห็นป้ายดังกล่าวควรทำอย่างไร", ["วิ่งให้เร็วขึ้น", "กระโดดเล่น", "เดินอย่างระมัดระวัง"], "ค", "พ 5.1 ป.2/4", { img: "q57.jpg", alt: "ป้ายระวังพื้นลื่น" }],
+    ["หากคนแปลกหน้าชวนไปที่อื่นด้วยกันควรทำอย่างไร", ["ปฏิเสธและไปหาผู้ใหญ่ที่ไว้ใจ", "ไปด้วยทันที", "ไม่ต้องบอกใคร"], "ก", "พ 5.1 ป.2/5"],
+    ["หากหลงทางในห้างสรรพสินค้า ควรขอความช่วยเหลือจากใคร", ["คนแปลกหน้าที่ชวนออกนอกห้าง", "เจ้าหน้าที่หรือพนักงานของห้าง", "เดินออกไปตามลำพัง"], "ข", "พ 5.1 ป.2/5"],
+    ["ถ้าเกิดเหตุการณ์ที่ทำให้รู้สึกไม่ปลอดภัยควรทำอย่างไร", ["เก็บเป็นความลับเสมอ", "อยู่ในสถานการณ์นั้นต่อไป", "ออกจากสถานการณ์และขอความช่วยเหลือจากผู้ใหญ่ที่ไว้ใจ"], "ค", "พ 5.1 ป.2/5"],
+  ];
+
+  const LETTERS = ["ก", "ข", "ค"];
+  const QUESTIONS = ITEMS.map(([text, choices, answer, kpi, extra = {}]) => {
+    const kpis = [].concat(kpi);
+    return {
+      text, kpis,
+      choices: extra.pics ? choices.map((f) => IMG_DIR + f) : choices,
+      pics: !!extra.pics,
+      kpi: kpis.join(", "),
+      topic: kpis.map((k) => TOPICS[k] || "").join(" / "),
+      answer: LETTERS.indexOf(answer),
+      passage: extra.passage,
+      img: extra.img && IMG_DIR + extra.img,
+      alt: extra.alt || "",
+    };
+  });
+
+  // ชื่อตัวเลือกสำหรับแสดงผล/อ่านออกเสียง (ตัวเลือกที่เป็นรูปใช้ "ภาพ ก")
+  const choiceLabel = (q, c) => (q.pics ? `ภาพ ${LETTERS[c]}` : `${LETTERS[c]}. ${q.choices[c]}`);
+
+  const STORAGE_KEY = "p2-health-final-exam";
+
+  // ---------- สถานะ ----------
+  let exam = null; // { student, mode, timeLimit, answers, current, startedAt, endTime, submitted, submittedAt, timeUp }
+  let timerId = null;
+  let advanceTimer = null;
+  let setup = { mode: "exam", timeLimit: 0 };
+  let reviewFilter = "wrong";
+
+  const $ = (id) => document.getElementById(id);
+  const screens = { start: $("start-screen"), exam: $("exam-screen"), result: $("result-screen") };
+
+  function showScreen(name) {
+    Object.values(screens).forEach((s) => s.classList.add("hidden"));
+    screens[name].classList.remove("hidden");
+    window.scrollTo(0, 0);
+  }
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(exam)); } catch (e) {}
+  }
+
+  function load() {
+    try {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (data && Array.isArray(data.answers) && data.answers.length === QUESTIONS.length) return data;
+    } catch (e) {}
+    return null;
+  }
+
+  function clearSaved() {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  }
+
+  const answeredCount = () => exam.answers.filter((a) => a !== null).length;
+  const scoreOf = (data) => data.answers.filter((a, i) => a === QUESTIONS[i].answer).length;
+
+  function toast(text) {
+    const old = document.querySelector(".toast");
+    if (old) old.remove();
+    const t = el("div", "toast", text);
+    document.body.append(t);
+    setTimeout(() => t.remove(), 2800);
+  }
+
+  // ---------- เสียง ----------
+  let audioCtx = null;
+  function playTone(freq, duration, delay = 0) {
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const t = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.2, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(t);
+      osc.stop(t + duration + 0.05);
+    } catch (e) {}
+  }
+
+  // อ่านโจทย์ออกเสียงภาษาไทย (ใช้เสียงที่มีในเครื่อง)
+  function toSpoken(text) {
+    return text
+      .replace(/_{2,}/g, " ช่องว่าง ")
+      .replace(/–/g, " กับ ")
+      .replace(/\s*→\s*/g, " แล้วเป็น ")
+      .replace(/ช่อง \?/g, "ช่องเครื่องหมายคำถาม")
+      .replace(/[“”]/g, " ")
+      .replace(/คะ\/ครับ/g, "ครับ")
+      .replace(/ค่ะ\/ครับ/g, "ครับ");
+  }
+
+  function speak(text) {
+    if (!("speechSynthesis" in window)) return toast("เบราว์เซอร์นี้อ่านออกเสียงไม่ได้");
+    const voices = speechSynthesis.getVoices();
+    const thai = voices.find((v) => (v.lang || "").toLowerCase().startsWith("th"));
+    if (voices.length && !thai) return toast("เครื่องนี้ยังไม่มีเสียงอ่านภาษาไทย");
+    speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(toSpoken(text));
+    utter.lang = "th-TH";
+    utter.rate = 0.9;
+    if (thai) utter.voice = thai;
+    speechSynthesis.speak(utter);
+  }
+
+  function speakQuestion() {
+    const q = QUESTIONS[exam.current];
+    const opts = q.pics ? "ดูภาพแล้วเลือกคำตอบ ก ข หรือ ค" : q.choices.map((c, i) => `${LETTERS[i]}. ${c}`).join(". ");
+    speak(`ข้อ ${exam.current + 1}. ${q.text}. ${opts}`);
+  }
+
+  function speakPassage(id) {
+    const p = PASSAGES[id];
+    const title = p.title.replace(/[^ก-๙ ]/g, "").trim();
+    speak(`${title ? `เรื่อง ${title}. ` : ""}${p.text.join(" ")}`);
+  }
+
+  function stopSpeaking() {
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+  }
+
+  // ---------- บทอ่าน ----------
+  function passageBox(id) {
+    const p = PASSAGES[id];
+    const box = el("div", "passage");
+    const head = el("div", "passage-head");
+    const listen = el("button", "btn btn-blue listen", "🔊 ฟังเรื่อง");
+    listen.type = "button";
+    listen.addEventListener("click", () => speakPassage(id));
+    head.append(el("span", "passage-label", p.label), listen);
+    box.append(head);
+    if (p.title) box.append(el("h3", "", p.title));
+    p.text.forEach((t) => box.append(el("p", "", t)));
+    return box;
+  }
+
+  function renderFigure(q) {
+    const box = $("figure");
+    box.innerHTML = "";
+    box.classList.toggle("hidden", !q.passage && !q.img);
+    if (q.passage) box.append(passageBox(q.passage));
+    if (q.img) {
+      const img = el("img", "fig-img");
+      img.src = q.img;
+      img.alt = q.alt;
+      box.append(img);
+    }
+  }
+
+  function picThumb(src) {
+    const img = el("img", "r-pic");
+    img.src = src;
+    img.alt = "";
+    return img;
+  }
+
+  // โหลดรูปไว้ก่อน จะได้ไม่ต้องรอตอนเปิดข้อนั้น
+  QUESTIONS.forEach((q) => {
+    if (q.img) new Image().src = q.img;
+    if (q.pics) q.choices.forEach((c) => { new Image().src = c; });
+  });
+
+  // ---------- หน้าแรก ----------
+  function renderSetup() {
+    document.querySelectorAll("#mode-options .option").forEach((b) =>
+      b.classList.toggle("selected", b.dataset.mode === setup.mode)
+    );
+    document.querySelectorAll("#time-options .option").forEach((b) =>
+      b.classList.toggle("selected", Number(b.dataset.time) === setup.timeLimit)
+    );
+  }
+
+  function renderStart() {
+    const saved = load();
+    const hasResume = saved && !saved.submitted;
+    $("resume-box").classList.toggle("hidden", !hasResume);
+    $("new-box").classList.toggle("hidden", !!hasResume);
+    if (hasResume) {
+      $("resume-name").textContent = saved.student.name || "ไม่ระบุชื่อ";
+      $("resume-count").textContent = saved.answers.filter((a) => a !== null).length;
+    }
+    renderSetup();
+    showScreen("start");
+  }
+
+  function startNew() {
+    const name = $("student-name").value.trim();
+    if (setup.mode === "exam" && !name) {
+      $("student-name").classList.add("invalid");
+      $("student-name").focus();
+      return toast("กรุณาใส่ชื่อ - นามสกุลก่อนเริ่มสอบ");
+    }
+    const now = Date.now();
+    exam = {
+      student: { name, room: $("student-room").value.trim(), no: $("student-no").value.trim() },
+      mode: setup.mode,
+      timeLimit: setup.timeLimit,
+      answers: Array(QUESTIONS.length).fill(null),
+      current: 0,
+      startedAt: now,
+      endTime: setup.timeLimit ? now + setup.timeLimit * 60000 : null,
+      submitted: false,
+    };
+    save();
+    openExam();
+  }
+
+  // ---------- ทำข้อสอบ ----------
+  function openExam() {
+    showScreen("exam");
+    renderLegend();
+    startTimer();
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    clearTimeout(advanceTimer);
+    stopSpeaking();
+    const i = exam.current;
+    const q = QUESTIONS[i];
+    const chosen = exam.answers[i];
+    const reveal = exam.mode === "practice" && chosen !== null;
+
+    $("q-num").textContent = `ข้อ ${i + 1}`;
+    $("q-kpi").textContent = `${q.kpi} · ${q.topic}`;
+    $("q-text").textContent = q.text;
+    renderFigure(q);
+
+    const box = $("choices");
+    box.innerHTML = "";
+    box.classList.toggle("pics", q.pics);
+    q.choices.forEach((text, c) => {
+      const btn = el("button", q.pics ? "btn choice pic" : "btn choice");
+      if (q.pics) {
+        const img = el("img", "choice-img");
+        img.src = text;
+        img.alt = `ภาพ ${LETTERS[c]}`;
+        btn.append(el("span", "letter", LETTERS[c]), img);
+      } else {
+        btn.append(el("span", "letter", LETTERS[c]), el("span", "", text));
+      }
+      if (reveal) {
+        btn.disabled = true;
+        if (c === q.answer) btn.classList.add("correct");
+        else if (c === chosen) btn.classList.add("wrong");
+      } else if (c === chosen) {
+        btn.classList.add("selected");
+      }
+      btn.addEventListener("click", () => choose(c));
+      box.append(btn);
+    });
+
+    const fb = $("feedback");
+    fb.className = "feedback";
+    fb.textContent = "";
+    if (reveal) {
+      const ok = chosen === q.answer;
+      fb.className = `feedback ${ok ? "good" : "bad"}`;
+      fb.textContent = ok ? "✅ ถูกต้อง เก่งมาก!" : `❌ ยังไม่ถูก คำตอบที่ถูกคือ ${choiceLabel(q, q.answer)}`;
+    }
+
+    $("prev-btn").disabled = i === 0;
+    $("next-btn").disabled = i === QUESTIONS.length - 1;
+    $("answered-count").textContent = `ตอบแล้ว ${answeredCount()}/${QUESTIONS.length}`;
+    $("progress").style.width = `${(answeredCount() / QUESTIONS.length) * 100}%`;
+    renderGrid();
+  }
+
+  function choose(c) {
+    const i = exam.current;
+    if (exam.mode === "practice" && exam.answers[i] !== null) return;
+    const firstAnswer = exam.answers[i] === null;
+    exam.answers[i] = c;
+    save();
+
+    if (exam.mode === "practice") {
+      const ok = c === QUESTIONS[i].answer;
+      if (ok) { playTone(660, 0.12); playTone(880, 0.2, 0.1); } else { playTone(220, 0.3); }
+      renderQuestion();
+      return;
+    }
+
+    renderQuestion();
+    // ตอบครั้งแรกแล้วไปข้อถัดไปให้อัตโนมัติ (ย้อนกลับมาแก้ได้)
+    if (firstAnswer && i < QUESTIONS.length - 1) {
+      advanceTimer = setTimeout(() => goTo(i + 1), 600);
+    }
+  }
+
+  function goTo(i) {
+    exam.current = Math.max(0, Math.min(QUESTIONS.length - 1, i));
+    save();
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderLegend() {
+    const legend = $("grid-legend");
+    legend.innerHTML = "";
+    const items = exam.mode === "practice"
+      ? [["ยังไม่ตอบ", "var(--soft)"], ["ตอบถูก", "#bdf0d3"], ["ตอบผิด", "#ffc6cf"]]
+      : [["ยังไม่ตอบ", "var(--soft)"], ["ตอบแล้ว", "#ffe9a8"]];
+    items.forEach(([text, color]) => {
+      const s = el("span", "", text);
+      s.style.setProperty("--c", color);
+      legend.append(s);
+    });
+  }
+
+  function renderGrid() {
+    const grid = $("q-grid");
+    grid.innerHTML = "";
+    QUESTIONS.forEach((q, i) => {
+      const cell = el("button", "q-cell", String(i + 1));
+      const a = exam.answers[i];
+      if (a !== null) {
+        if (exam.mode === "practice") cell.classList.add(a === q.answer ? "correct" : "wrong");
+        else cell.classList.add("answered");
+      }
+      if (i === exam.current) cell.classList.add("current");
+      cell.addEventListener("click", () => goTo(i));
+      grid.append(cell);
+    });
+  }
+
+  // ---------- เวลา ----------
+  function startTimer() {
+    clearInterval(timerId);
+    $("timer").classList.toggle("hidden", !exam.endTime);
+    if (!exam.endTime) return;
+    tick();
+    timerId = setInterval(tick, 500);
+  }
+
+  function tick() {
+    const left = Math.max(0, exam.endTime - Date.now());
+    const sec = Math.ceil(left / 1000);
+    const m = Math.floor(sec / 60);
+    const s = String(sec % 60).padStart(2, "0");
+    $("timer").textContent = `⏱️ ${m}:${s}`;
+    $("timer").classList.toggle("low", sec <= 300);
+    if (left === 0) {
+      closeModal();
+      submit(true);
+    }
+  }
+
+  // ---------- ส่งข้อสอบ ----------
+  function askSubmit() {
+    const left = QUESTIONS.length - answeredCount();
+    if (left > 0) {
+      const firstBlank = exam.answers.indexOf(null);
+      openModal({
+        emoji: "🤔",
+        title: `ยังไม่ได้ตอบอีก ${left} ข้อ`,
+        text: "ต้องการกลับไปทำต่อ หรือส่งข้อสอบเลย?",
+        cancel: "กลับไปทำต่อ",
+        ok: "ส่งเลย",
+        onCancel: () => goTo(firstBlank),
+        onOk: () => submit(false),
+      });
+    } else {
+      openModal({
+        emoji: "📮",
+        title: "ส่งข้อสอบเลยไหม?",
+        text: "ตอบครบทุกข้อแล้ว หลังจากส่งจะแก้คำตอบไม่ได้",
+        cancel: "ตรวจอีกรอบ",
+        ok: "ส่งข้อสอบ",
+        onOk: () => submit(false),
+      });
+    }
+  }
+
+  function submit(timeUp) {
+    if (exam.submitted) return;
+    clearInterval(timerId);
+    clearTimeout(advanceTimer);
+    stopSpeaking();
+    exam.submitted = true;
+    exam.timeUp = timeUp;
+    exam.submittedAt = Date.now();
+    save();
+    if (timeUp) toast("⏰ หมดเวลาสอบ ระบบส่งข้อสอบให้แล้ว");
+    renderResult();
+  }
+
+  // ---------- ผลสอบ ----------
+  function formatDuration(ms) {
+    const min = Math.floor(ms / 60000);
+    const sec = Math.floor((ms % 60000) / 1000);
+    return min > 0 ? `${min} นาที ${sec} วินาที` : `${sec} วินาที`;
+  }
+
+  function renderResult() {
+    const score = scoreOf(exam);
+    const total = QUESTIONS.length;
+    const pct = Math.round((score / total) * 100);
+    const [emoji, level] =
+      pct >= 80 ? ["🏆", "ดีเยี่ยม"] :
+      pct >= 65 ? ["🥳", "ดี"] :
+      pct >= 50 ? ["👍", "ผ่าน"] :
+      ["💪", "ควรทบทวนเพิ่มเติม"];
+
+    const s = exam.student;
+    const who = [s.name || "ไม่ระบุชื่อ", s.room && `ชั้น ${s.room}`, s.no && `เลขที่ ${s.no}`].filter(Boolean).join("  ");
+    $("r-emoji").textContent = emoji;
+    $("r-student").textContent = who;
+    $("r-score").innerHTML = "";
+    $("r-score").append(String(score), el("small", "", ` / ${total} คะแนน`));
+    $("r-percent").textContent = `คิดเป็น ${pct}%`;
+    $("r-level").textContent = `ระดับ: ${level}`;
+    const when = new Date(exam.submittedAt).toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" });
+    $("r-meta").textContent =
+      `${exam.mode === "practice" ? "โหมดฝึกทำ" : "โหมดสอบจริง"} · ส่งเมื่อ ${when} · ใช้เวลา ${formatDuration(exam.submittedAt - exam.startedAt)}` +
+      (exam.timeUp ? " · หมดเวลา" : "");
+
+    // อันดับออนไลน์ แยกตารางโหมดสอบจริง / ฝึกทำ · session กันบันทึกซ้ำเมื่อเปิดผลสอบเดิม
+    if (window.Leaderboard) {
+      const used = exam.submittedAt - exam.startedAt;
+      Leaderboard.show($("leaderboard"), {
+        game: "p2-health-exam",
+        board: exam.mode === "practice" ? "โหมดฝึกทำ" : "โหมดสอบจริง",
+        score,
+        timeMs: used,
+        detail: `${score}/${total} คะแนน · ${Leaderboard.fmtTime(used)}`,
+        session: `p2-health-exam-${exam.startedAt}`, // ไม่ดึงชื่อ-นามสกุลจริงมาใส่ ตารางอันดับเป็นสาธารณะ ให้เด็กพิมพ์ชื่อเล่นเอง
+      });
+    }
+
+    renderTopics();
+    renderReview();
+    showScreen("result");
+  }
+
+  function renderTopics() {
+    const box = $("r-topics");
+    box.innerHTML = "";
+    const groups = new Map();
+    QUESTIONS.forEach((q, i) => {
+      q.kpis.forEach((kpi) => {
+        let g = groups.get(kpi);
+        if (!g) groups.set(kpi, (g = { kpi, topic: TOPICS[kpi] || "", n: 0, right: 0 }));
+        g.n++;
+        if (exam.answers[i] === q.answer) g.right++;
+      });
+    });
+    [...groups.values()]
+      .sort((a, b) => a.kpi.localeCompare(b.kpi, "th", { numeric: true }))
+      .forEach((g) => {
+        const pct = (g.right / g.n) * 100;
+        const row = el("div", "topic");
+        const name = el("div", "name", g.topic + " ");
+        name.append(el("small", "", `(${g.kpi})`));
+        const bar = el("div", "bar");
+        const fill = el("div");
+        fill.style.width = `${pct}%`;
+        fill.style.background = pct >= 80 ? "var(--green)" : pct >= 50 ? "var(--yellow)" : "var(--red)";
+        bar.append(fill);
+        row.append(name, el("div", "val", `${g.right}/${g.n}`), bar);
+        box.append(row);
+      });
+  }
+
+  function renderReview() {
+    const box = $("r-review");
+    box.innerHTML = "";
+    document.querySelectorAll(".review-filter .option").forEach((b) =>
+      b.classList.toggle("selected", b.dataset.filter === reviewFilter)
+    );
+    let shown = 0;
+    QUESTIONS.forEach((q, i) => {
+      const a = exam.answers[i];
+      const ok = a === q.answer;
+      const item = el("div", `review-item ${ok ? "ok" : "bad"}`);
+      if (reviewFilter === "wrong" && ok) item.classList.add("hidden", "hidden-by-filter");
+      else shown++;
+      if (q.passage) item.append(el("div", "r-passage", PASSAGES[q.passage].title ? `จากเรื่อง: ${PASSAGES[q.passage].title}` : "ข้อนี้ตอบจากข้อความที่ให้อ่าน (ข้อ 37–41)"));
+      item.append(el("div", "r-q", `${i + 1}. ${q.text}`));
+      if (q.img) {
+        const img = el("img", "r-img");
+        img.src = q.img;
+        img.alt = q.alt;
+        item.append(img);
+      }
+      const mine = el("div", "r-line");
+      mine.append("คำตอบของนักเรียน: ");
+      mine.append(el("span", ok ? "r-ok" : "r-bad",
+        a === null ? "ไม่ได้ตอบ" : `${choiceLabel(q, a)} ${ok ? "✅" : "❌"}`));
+      if (q.pics && a !== null) mine.append(" ", picThumb(q.choices[a]));
+      item.append(mine);
+      if (!ok) {
+        const right = el("div", "r-line");
+        right.append("คำตอบที่ถูก: ", el("span", "r-ok", `${choiceLabel(q, q.answer)}`));
+        if (q.pics) right.append(" ", picThumb(q.choices[q.answer]));
+        item.append(right);
+      }
+      box.append(item);
+    });
+    if (shown === 0) box.append(el("p", "instructions", "🌟 ไม่มีข้อที่ผิดเลย เก่งมาก!"));
+  }
+
+  // ---------- หน้าต่างยืนยัน ----------
+  let modalHandlers = {};
+  function openModal({ emoji, title, text, cancel, ok, onCancel, onOk }) {
+    $("modal-emoji").textContent = emoji;
+    $("modal-title").textContent = title;
+    $("modal-text").textContent = text;
+    $("modal-cancel").textContent = cancel;
+    $("modal-ok").textContent = ok;
+    modalHandlers = { onCancel, onOk };
+    $("modal").classList.remove("hidden");
+  }
+  function closeModal() {
+    $("modal").classList.add("hidden");
+  }
+  $("modal-cancel").addEventListener("click", () => {
+    closeModal();
+    if (modalHandlers.onCancel) modalHandlers.onCancel();
+  });
+  $("modal-ok").addEventListener("click", () => {
+    closeModal();
+    if (modalHandlers.onOk) modalHandlers.onOk();
+  });
+
+  // ---------- ปุ่มต่าง ๆ ----------
+  document.querySelectorAll("#mode-options .option").forEach((b) =>
+    b.addEventListener("click", () => { setup.mode = b.dataset.mode; renderSetup(); })
+  );
+  document.querySelectorAll("#time-options .option").forEach((b) =>
+    b.addEventListener("click", () => { setup.timeLimit = Number(b.dataset.time); renderSetup(); })
+  );
+  document.querySelectorAll(".review-filter .option").forEach((b) =>
+    b.addEventListener("click", () => { reviewFilter = b.dataset.filter; renderReview(); })
+  );
+  $("student-name").addEventListener("input", (e) => e.target.classList.remove("invalid"));
+  $("start-btn").addEventListener("click", startNew);
+  $("resume-btn").addEventListener("click", () => {
+    exam = load();
+    if (exam.endTime && Date.now() >= exam.endTime) return submit(true);
+    openExam();
+  });
+  $("discard-btn").addEventListener("click", () => {
+    openModal({
+      emoji: "🗑️",
+      title: "ทิ้งคำตอบเดิม?",
+      text: "คำตอบที่ทำไว้จะหายทั้งหมด",
+      cancel: "ยกเลิก",
+      ok: "ทิ้งและเริ่มใหม่",
+      onOk: () => { clearSaved(); renderStart(); },
+    });
+  });
+  $("prev-btn").addEventListener("click", () => goTo(exam.current - 1));
+  $("next-btn").addEventListener("click", () => goTo(exam.current + 1));
+  $("speak-btn").addEventListener("click", speakQuestion);
+  $("submit-btn").addEventListener("click", askSubmit);
+  $("print-btn").addEventListener("click", () => window.print());
+  $("restart-btn").addEventListener("click", () => {
+    openModal({
+      emoji: "🔁",
+      title: "เริ่มทำข้อสอบใหม่?",
+      text: "ผลสอบนี้จะถูกลบ ถ้าต้องการเก็บไว้ให้กดพิมพ์ผลสอบก่อน",
+      cancel: "ยกเลิก",
+      ok: "เริ่มใหม่",
+      onOk: () => {
+        setup = { mode: exam.mode, timeLimit: exam.timeLimit };
+        clearSaved();
+        exam = null;
+        renderStart();
+      },
+    });
+  });
+
+  // คีย์บอร์ด: 1–3 เลือกคำตอบ, ← → เปลี่ยนข้อ
+  document.addEventListener("keydown", (e) => {
+    if (screens.exam.classList.contains("hidden") || !$("modal").classList.contains("hidden")) return;
+    if (["1", "2", "3"].includes(e.key)) {
+      const btn = document.querySelectorAll(".choice")[Number(e.key) - 1];
+      if (btn && !btn.disabled) btn.click();
+    } else if (e.key === "ArrowRight") {
+      goTo(exam.current + 1);
+    } else if (e.key === "ArrowLeft") {
+      goTo(exam.current - 1);
+    }
+  });
+
+  // ---------- เริ่มต้น ----------
+  const saved = load();
+  if (saved && saved.submitted) {
+    exam = saved;
+    renderResult();
+  } else {
+    renderStart();
+  }
+</script>
+</body>
+</html>
